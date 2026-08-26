@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: sqlite:////data/finance.db
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+    volumes:
+      - finance_data:/data
+volumes:
+  finance_data:
